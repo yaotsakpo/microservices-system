@@ -1,0 +1,16 @@
+{
+  "name": "microservices-system",
+  "version": "1.0.0",
+  "description": "Microservices architecture with API gateway, JWT auth, and inter-service communication",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd services/gateway && npm install && cd ../user-service && npm install && cd ../order-service && npm install && cd ../payment-service && npm install",
+    "dev:gateway": "cd services/gateway && npm run dev",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:order": "cd services/order-service && npm run dev",
+    "dev:payment": "cd services/payment-service && npm run dev"
+  },
+  "keywords": ["microservices", "api-gateway", "jwt", "docker"],
+  "author": "",
+  "license": "MIT"
+}

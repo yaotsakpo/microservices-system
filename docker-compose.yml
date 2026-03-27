@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  gateway:
+    build:
+      context: ./services/gateway
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - GATEWAY_PORT=3000
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - USER_SERVICE_URL=http://user-service:3001
+      - ORDER_SERVICE_URL=http://order-service:3002
+      - PAYMENT_SERVICE_URL=http://payment-service:3003
+    depends_on:
+      - user-service
+      - order-service
+      - payment-service
+    networks:
+      - microservices-net
+
+  user-service:
+    build:
+      context: ./services/user-service
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - USER_SERVICE_PORT=3001
+    networks:
+      - microservices-net
+
+  order-service:
+    build:
+      context: ./services/order-service
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - ORDER_SERVICE_PORT=3002
+      - PAYMENT_SERVICE_URL=http://payment-service:3003
+    depends_on:
+      - payment-service
+    networks:
+      - microservices-net
+
+  payment-service:
+    build:
+      context: ./services/payment-service
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      - PAYMENT_SERVICE_PORT=3003
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge
